@@ -1,0 +1,7 @@
+# HTTPS for the scheduler. Caddy replaces any client-sent X-Forwarded-For,
+# so the app's sign-in rate limit sees real client IPs.
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy scheduler:3000
+	header Strict-Transport-Security "max-age=31536000"
+}

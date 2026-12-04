@@ -1,0 +1,588 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Avenir Next", Avenir, var(--font-avenir-fallback), var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono);
+  /* Editorial trio: display headlines, serif italic voice, mono labels. */
+  --font-display: var(--font-brand-display), "Space Grotesk", var(--font-sans), sans-serif;
+  --font-word: var(--font-brand-word), "Montserrat", var(--font-sans), sans-serif;
+  --font-serif: var(--font-brand-serif), "EB Garamond", Georgia, serif;
+  --font-label: var(--font-brand-mono), "IBM Plex Mono", var(--font-geist-mono), monospace;
+  /* Fusion palette (design-system brand-default): dark-cinematic scene
+     colors that the login stage lives in and dark mode borrows as glows. */
+  --color-void: #0b0b10;
+  --color-void-raised: #12121a;
+  --color-paper-warm: #f4efe6;
+  --color-nebula-violet: #7c5cff;
+  --color-signal-blue: #2230c8;
+  --color-nebula-amber: #ffcf8f;
+  --color-ember: #e5484d;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-bright: var(--bright);
+  --color-deep: var(--deep);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-teal-brand: var(--teal-brand);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+/*
+ * PRAPER STUDIO OS — the approved concept tokens (scripts/ui-concept).
+ * Light is the warm studio desk: paper sheet, three soft blobs behind
+ * one big white app card, film grain over everything. Dark is the void:
+ * near-black with the red / amber / violet glows breathing behind the
+ * same card. Pastels (mint/sky/lav/peach/rose/butter) carry the event
+ * boards in both themes. (--teal-brand keeps its old name for
+ * compatibility; it carries the studio red.)
+ */
+:root {
+  --radius: 0.75rem;
+  --background: #f4efe7;
+  --foreground: #211c1f;
+  --card: #ffffff;
+  --card-foreground: #211c1f;
+  --popover: #ffffff;
+  --popover-foreground: #211c1f;
+  --primary: #e73b45;
+  --primary-foreground: #ffffff;
+  --secondary: #faf7f1;
+  --secondary-foreground: #332b2e;
+  --muted: #faf7f1;
+  --muted-foreground: #6f6369;
+  --accent: #fbe3e5;
+  --accent-foreground: #ab1f2b;
+  --destructive: #c12830;
+  --bright: #ff5d66;
+  --deep: #8f1d26;
+  --teal-brand: #e73b45;
+  --border: #eae1d6;
+  --input: #e0d5c6;
+  --ring: #e73b45;
+  --chart-1: #3e97d8;
+  --chart-2: #de9a45;
+  --chart-3: #8e7cc9;
+  --chart-4: #46a875;
+  --chart-5: #d967a9;
+  --sidebar: #faf7f1;
+  --sidebar-foreground: #211c1f;
+  --sidebar-primary: #e73b45;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #faf7f1;
+  --sidebar-accent-foreground: #211c1f;
+  --sidebar-border: #eae1d6;
+  --sidebar-ring: #e73b45;
+  --grid-line: #eae1d6;
+  /* Studio OS voices */
+  --panel: #faf7f1;
+  --ink-faint: #a89ea4;
+  --red-tint: #fbe3e5;
+  --mint: #d5e7cf; --mint-ink: #33613a; --mint-line: #bcd8b4;
+  --sky: #cfe0f2; --sky-ink: #24537e; --sky-line: #b3cfe9;
+  --lav: #d8d1f2; --lav-ink: #4a3a8c; --lav-line: #c2b8ea;
+  --peach: #f7ddb9; --peach-ink: #8a5215; --peach-line: #eccfa0;
+  --rose: #f7d1d7; --rose-ink: #93202c; --rose-line: #eeb6bf;
+  --butter: #f3e7ba; --butter-ink: #7d5d12; --butter-line: #e6d494;
+  --blob-1: rgba(242, 201, 207, 0.85);
+  --blob-2: rgba(244, 227, 196, 0.8);
+  --blob-3: rgba(228, 217, 244, 0.6);
+  --grain-opacity: 0.055;
+  --shadow-card: 0 1px 2px rgba(122, 48, 58, 0.07), 0 12px 32px -14px rgba(122, 48, 58, 0.25);
+  --shadow-lift: 0 2px 10px rgba(122, 48, 58, 0.14), 0 26px 60px -18px rgba(122, 48, 58, 0.38);
+}
+
+.dark {
+  --background: #0d0c12;
+  --foreground: #f2efe9;
+  --card: #16151d;
+  --card-foreground: #f2efe9;
+  --popover: #191821;
+  --popover-foreground: #f2efe9;
+  --primary: #ff5d66;
+  --primary-foreground: #ffffff;
+  --secondary: #1c1b24;
+  --secondary-foreground: #f2efe9;
+  --muted: #1c1b24;
+  --muted-foreground: #a79fae;
+  --accent: rgba(255, 93, 102, 0.14);
+  --accent-foreground: #f2a9b2;
+  --destructive: #ef5d66;
+  --bright: #ff7a82;
+  --deep: #e73b45;
+  --teal-brand: #ff5d66;
+  --border: rgba(244, 239, 230, 0.09);
+  --input: rgba(244, 239, 230, 0.16);
+  --ring: #ff5d66;
+  --chart-1: #a3c8ec;
+  --chart-2: #eccb96;
+  --chart-3: #c0b2f2;
+  --chart-4: #ffcf8f;
+  --chart-5: #e08fbc;
+  --sidebar: #131217;
+  --sidebar-foreground: #f2efe9;
+  --sidebar-primary: #ff5d66;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1c1b24;
+  --sidebar-accent-foreground: #f2efe9;
+  --sidebar-border: rgba(244, 239, 230, 0.09);
+  --sidebar-ring: #ff5d66;
+  --grid-line: rgba(244, 239, 230, 0.07);
+  --panel: #1c1b24;
+  --ink-faint: #6e6879;
+  --red-tint: rgba(255, 93, 102, 0.14);
+  --mint: rgba(120, 180, 120, 0.16); --mint-ink: #a9d9a6; --mint-line: rgba(120, 180, 120, 0.35);
+  --sky: rgba(110, 160, 220, 0.16); --sky-ink: #a3c8ec; --sky-line: rgba(110, 160, 220, 0.35);
+  --lav: rgba(150, 130, 230, 0.17); --lav-ink: #c0b2f2; --lav-line: rgba(150, 130, 230, 0.38);
+  --peach: rgba(230, 170, 90, 0.15); --peach-ink: #eccb96; --peach-line: rgba(230, 170, 90, 0.35);
+  --rose: rgba(235, 110, 125, 0.16); --rose-ink: #f2a9b2; --rose-line: rgba(235, 110, 125, 0.4);
+  --butter: rgba(225, 195, 90, 0.15); --butter-ink: #e4d18d; --butter-line: rgba(225, 195, 90, 0.35);
+  --blob-1: rgba(231, 59, 69, 0.13);
+  --blob-2: rgba(255, 207, 143, 0.07);
+  --blob-3: rgba(124, 92, 255, 0.1);
+  --grain-opacity: 0.07;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 40px -16px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 2px 12px rgba(0, 0, 0, 0.5), 0 30px 70px -20px rgba(0, 0, 0, 0.75);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Comfortable density. The calendar carries the big, 140%-ratio type —
+     day numbers, titles and times are sized explicitly in the components
+     — while the chrome stays calm. */
+  @media (min-width: 1024px) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+  body {
+    @apply text-foreground;
+    font-size: 16px;
+    /* The ambient sheet: warm paper + the three soft blobs (pink top-left,
+       peach bottom-right, lavender mid-right), fixed so the app card
+       floats above them. */
+    background-color: var(--background);
+    background-image:
+      radial-gradient(34rem 34rem at -6% -8%, var(--blob-1), transparent 62%),
+      radial-gradient(32rem 32rem at 104% 108%, var(--blob-2), transparent 62%),
+      radial-gradient(24rem 24rem at 62% 44%, var(--blob-3), transparent 62%);
+    background-attachment: fixed;
+  }
+  .dark body {
+    /* The void sheet: red / amber / violet glows breathing over near-black —
+       the far side of the same cinematic world. */
+    background-color: var(--background);
+    background-image:
+      radial-gradient(34rem 34rem at -6% -8%, var(--blob-1), transparent 62%),
+      radial-gradient(32rem 32rem at 104% 108%, var(--blob-2), transparent 62%),
+      radial-gradient(24rem 24rem at 62% 44%, var(--blob-3), transparent 62%);
+    background-attachment: fixed;
+  }
+  /* Film grain over the whole stage — the studio-desk texture from the
+     approved concept. Sits above the app card but under nothing else
+     interactive; pointer-events stay off. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection {
+    background: rgba(231, 59, 69, 0.16);
+  }
+  .dark ::selection {
+    background: rgba(255, 93, 102, 0.3);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .brand-glow {
+    background-image: radial-gradient(ellipse 70% 50% at 50% -8%, rgba(231, 59, 69, 0.1), transparent 70%);
+  }
+  .dark .brand-glow {
+    background-image: radial-gradient(ellipse 70% 50% at 50% -8%, rgba(124, 92, 255, 0.14), transparent 70%);
+  }
+  .brand-gradient {
+    background-image: linear-gradient(120deg, #e73b45, #a91e28);
+  }
+  .brand-text {
+    background-image: linear-gradient(120deg, #e73b45, #ef5d66);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  /* Safe-area helper for the fixed mobile bottom nav */
+  .pb-safe-nav {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  /* The hover vocabulary from the reference: cards and chips lift a hair,
+     shadows bloom, everything settles in ~180ms. */
+  .card-shadow {
+    box-shadow: var(--shadow-card);
+  }
+  .card-hover {
+    box-shadow: var(--shadow-card);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+  .chip-hover {
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+  }
+  .chip-hover:hover {
+    transform: translateY(-1px) scale(1.015);
+    filter: brightness(1.04);
+    box-shadow: 0 4px 12px -2px rgba(163, 106, 116, 0.4);
+  }
+  .dark .chip-hover:hover {
+    box-shadow: 0 3px 12px -2px rgba(0, 0, 0, 0.5);
+  }
+  /* The multi-day thread: a fine connected line between rounded tabs. */
+  .thread-line {
+    transition: height 0.18s ease, opacity 0.18s ease;
+  }
+  /* The floating app frame — the single card on the ambient sheet.
+     The approved shell: 24px radius, hairline highlight, big soft shadow. */
+  .app-frame {
+    background: var(--card);
+    border-radius: 24px;
+    box-shadow:
+      var(--shadow-lift),
+      0 0 0 1px rgba(255, 255, 255, 0.35);
+  }
+  .dark .app-frame {
+    box-shadow:
+      var(--shadow-lift),
+      0 0 0 1px var(--border);
+  }
+  @media (max-width: 1023px) {
+    .app-frame {
+      border-radius: 16px;
+    }
+  }
+
+  /* ————— Editorial vocabulary (design-system fusion direction) ————— */
+
+  /* Small uppercase mono labels that hold the grid together — the
+     concept's `.micro`. */
+  /* Small labels: sentence case (as written), no forced capitals. */
+  .label-mono {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  /* The serif italic that answers the big grotesk headlines. */
+  .serif-accent {
+    font-family: var(--font-brand-serif), "EB Garamond", Georgia, serif;
+    font-style: italic;
+  }
+
+  /* Amber highlighter swipe — the studio-desk annotation feel. */
+  .highlighter {
+    background-image: linear-gradient(100deg, rgba(255, 207, 143, 0) 2%, rgba(255, 207, 143, 0.9) 10%, rgba(255, 207, 143, 0.75) 88%, rgba(255, 207, 143, 0) 98%);
+    background-repeat: no-repeat;
+    background-size: 100% 46%;
+    background-position: 0 72%;
+  }
+  .dark .highlighter {
+    background-image: linear-gradient(100deg, rgba(124, 92, 255, 0) 2%, rgba(124, 92, 255, 0.5) 10%, rgba(124, 92, 255, 0.4) 88%, rgba(124, 92, 255, 0) 98%);
+  }
+
+  /* Frosted glass panel that floats over the nebula login stage. */
+  .glass-card {
+    background: rgba(18, 18, 26, 0.58);
+    backdrop-filter: blur(18px) saturate(1.25);
+    -webkit-backdrop-filter: blur(18px) saturate(1.25);
+    border: 1px solid rgba(244, 239, 230, 0.14);
+    border-radius: 1.25rem;
+    box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(244, 239, 230, 0.08);
+  }
+
+  /* Die-cut collage tape holding a sticker to the page. */
+  .sticker-tape {
+    position: absolute;
+    width: 58px;
+    height: 16px;
+    background: linear-gradient(100deg, rgba(255, 207, 143, 0.78), rgba(255, 207, 143, 0.52));
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    opacity: 0.9;
+  }
+
+  /* Static poster for the nebula — the exact fallback the design system
+     ships: same violet core, amber heart, signal-blue halo, no image fetch. */
+  .nebula-poster {
+    background:
+      radial-gradient(ellipse 60% 45% at 50% 42%, rgba(124, 92, 255, 0.5), transparent 70%),
+      radial-gradient(ellipse 30% 22% at 46% 40%, rgba(255, 207, 143, 0.65), transparent 70%),
+      radial-gradient(ellipse 90% 70% at 50% 50%, rgba(34, 48, 200, 0.28), transparent 80%),
+      #0b0b10;
+  }
+
+  /* Quiet vignette so the cinematic stage meets the viewport floor. */
+  .void-fade {
+    background: radial-gradient(120% 90% at 50% 8%, transparent 36%, rgba(11, 11, 16, 0.82) 100%);
+  }
+
+  /* ————— Studio OS motion & chips (approved concept vocabulary) ————— */
+
+  /* The LIVE pulse: a white dot breathing its halo, sitting on the red. */
+  .live-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: live-pulse 1.6s ease-out infinite;
+  }
+  @keyframes live-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(231, 59, 69, 0.55); }
+    70% { box-shadow: 0 0 0 7px rgba(231, 59, 69, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(231, 59, 69, 0); }
+  }
+  .live-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  /* The little white chip inside a pastel board (kind chip, time chip). */
+  .tile-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 7px;
+    padding: 2.5px 8px;
+    font-size: 9.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+  }
+  .dark .tile-chip {
+    background: rgba(13, 12, 18, 0.5);
+  }
+  /* The tiny mono gear chips on a board. */
+  .gear-chip-mini {
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-family: var(--font-brand-mono), "IBM Plex Mono", monospace;
+    font-size: 8.5px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .dark .gear-chip-mini {
+    background: rgba(13, 12, 18, 0.45);
+  }
+  /* Board radius/padding from the concept tiles. */
+  .tile {
+    border-radius: 13px;
+    padding: 9px 11px;
+  }
+}
+
+/* ---------- Sign-in stage ----------
+   The app's own warm paper with the faintest blush toward the card, the
+   app's card surface and shadow, and the "+ Booking" button's red. */
+.auth-stage {
+  background:
+    radial-gradient(900px 640px at 82% 46%, rgba(231, 59, 69, 0.07), transparent 65%),
+    radial-gradient(700px 520px at 6% 0%, rgba(231, 59, 69, 0.035), transparent 60%),
+    var(--background);
+  color: var(--foreground);
+}
+.dark .auth-stage {
+  background:
+    radial-gradient(900px 640px at 82% 46%, rgba(255, 93, 102, 0.09), transparent 65%),
+    var(--background);
+}
+/* the week-grid artwork fades out on every side, most of all toward the card */
+.auth-week {
+  -webkit-mask-image: radial-gradient(closest-side at 46% 50%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(closest-side at 46% 50%, #000 58%, transparent 100%);
+  opacity: 0.95;
+}
+.dark .auth-week { opacity: 0.6; }
+.auth-card {
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 40px 38px 30px;
+  box-shadow: var(--shadow-lift);
+}
+@media (max-width: 640px) {
+  .auth-card { padding: 28px 20px 22px; border-radius: 16px; }
+}
+.auth-primary {
+  display: flex;
+  height: 48px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 15.5px;
+  font-weight: 700;
+  box-shadow: 0 10px 24px -12px rgba(231, 59, 69, 0.65);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.auth-primary:hover { background: color-mix(in srgb, var(--primary) 90%, #000); }
+.auth-primary:active { transform: translateY(1px); }
+.auth-primary:disabled { opacity: 0.7; cursor: progress; }
+.auth-primary:focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 35%, transparent); outline-offset: 2px; }
+
+/* ---------- Calendar boards measure their own height ---------- */
+.event-capsule {
+  container-type: size;
+}
+@container (max-height: 46px) {
+  .event-capsule .cap-time { display: none; }
+  .event-capsule .cap-title { -webkit-line-clamp: 1; line-clamp: 1; }
+}
+
+/* ---------- Calendar hover (same feel as the Pulse tiles) ---------- */
+.day-col,
+.day-cell {
+  transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+.day-col:hover {
+  background-color: rgba(231, 59, 69, 0.035);
+  box-shadow: inset 0 0 0 1px rgba(231, 59, 69, 0.18), 0 10px 26px -18px rgba(163, 106, 116, 0.55);
+  z-index: 1;
+}
+.day-cell:hover {
+  background-color: var(--card);
+  box-shadow: 0 0 0 1px rgba(231, 59, 69, 0.2), 0 12px 28px -16px rgba(163, 106, 116, 0.6);
+  transform: translateY(-2px);
+  z-index: 2;
+}
+.dark .day-col:hover { background-color: rgba(255, 93, 102, 0.05); }
+.dark .day-cell:hover { box-shadow: 0 0 0 1px rgba(255, 93, 102, 0.25), 0 12px 28px -16px rgba(0, 0, 0, 0.7); }
+.event-capsule:hover { z-index: 3; }
+
+/* ————— Phone booking board ————— */
+/* Every tone of a card comes from the booking's own colour (--c), so any
+   palette colour works in both themes. Shades checked for AA contrast. */
+.tone {
+  --tone-surface: color-mix(in oklab, var(--c) 15%, var(--card));
+  --tone-border: color-mix(in oklab, var(--c) 34%, var(--card));
+  --tone-ink: color-mix(in oklab, var(--c) 50%, #141012);
+  --tone-meta: color-mix(in oklab, var(--c) 58%, #141012);
+  --tone-chip-bg: #ffffff;
+  background: var(--tone-surface);
+  border-color: var(--tone-border);
+}
+.dark .tone {
+  --tone-surface: color-mix(in oklab, var(--c) 22%, var(--card));
+  --tone-border: color-mix(in oklab, var(--c) 40%, var(--card));
+  --tone-ink: color-mix(in oklab, var(--c) 42%, #ffffff);
+  --tone-meta: color-mix(in oklab, var(--c) 58%, #ffffff);
+  --tone-chip-bg: color-mix(in oklab, var(--c) 10%, var(--card));
+}
+.tone-chip {
+  background: var(--tone-chip-bg);
+  color: var(--tone-ink);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--c) 18%, transparent);
+}
+.board-card {
+  transition: transform 140ms ease, box-shadow 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.board-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 14px 28px -16px color-mix(in oklab, var(--c) 70%, transparent);
+}
+.board-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.board-skeleton {
+  background: linear-gradient(100deg, var(--card) 30%, color-mix(in oklab, var(--foreground) 7%, var(--card)) 50%, var(--card) 70%);
+  background-size: 300% 100%;
+  animation: board-shimmer 1.3s ease-in-out infinite;
+}
+@keyframes board-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board-card { transition: none; }
+  .board-card:active { transform: none; }
+  .board-skeleton { animation: none; }
+  .live-dot { animation: none; }
+}
